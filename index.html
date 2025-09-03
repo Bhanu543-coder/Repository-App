@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekur Bhanu Prakash - Senior Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+:root {
+    --primary-color: #FAFAFA; 
+    --hover-color: #c792ea; 
+    --background-color: #111111; 
+    --surface-color: #1E1E1E; 
+    --text-color: #A1A1A1; 
+    --heading-font: 'Roboto Mono', monospace;
+    --body-font: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.7;
+    cursor: none; 
+    overflow-x: hidden; 
+}
+
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+
+.cursor-dot,
+.cursor-outline {
+    pointer-events: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    opacity: 1;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10000;
+}
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--hover-color);
+}
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--hover-color);
+    transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.3s;
+}
+.cursor-outline.hover {
+    width: 60px;
+    height: 60px;
+    border-color: var(--primary-color);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* --- Hero Header --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 0 20px;
+    position: relative;
+    color: #fff;
+    background: var(--background-color);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.name-title {
+    font-family: var(--heading-font);
+    font-size: 5rem;
+    color: var(--primary-color);
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    animation: fadeInSlideUp 1s ease-out forwards;
+}
+
+.name-title .highlight {
+    color: var(--hover-color);
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin: 10px 0 30px;
+    min-height: 50px;
+    color: var(--text-color);
+    animation: fadeInSlideUp 1s ease-out 0.2s forwards;
+    opacity: 0; 
+}
+
+#typewriter::after {
+    content: '_';
+    animation: blink 0.7s infinite;
+    position: relative;
+    top: -5px;
+}
+
+.social-links {
+    margin-bottom: 2.5rem; 
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin: 0 15px;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeInSlideUp 0.5s ease-out forwards;
+}
+
+.social-links a:nth-child(1) { animation-delay: 0.4s; }
+.social-links a:nth-child(2) { animation-delay: 0.5s; }
+.social-links a:nth-child(3) { animation-delay: 0.6s; }
+
+
+.social-links a:hover {
+    color: var(--hover-color);
+    transform: translateY(-5px);
+}
+
+.cta-button {
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 12px 35px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, border-color 0.3s;
+    font-weight: 700;
+    opacity: 0;
+    animation: fadeInSlideUp 1s ease-out 0.7s forwards;
+}
+
+.cta-button:hover {
+    background-color: var(--hover-color);
+    color: var(--background-color);
+    border-color: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* --- Main Content --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    background-color: var(--background-color);
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--surface-color);
+}
+section:last-of-type {
+    border-bottom: none;
+}
+
+.section-title {
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title .icon {
+    color: var(--hover-color);
+}
+
+#summary p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- Skills Section --- */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill-item {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    border: 1px solid var(--surface-color);
+    transition: transform 0.3s, border-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    opacity: 0.7;
+    transition: color 0.3s, opacity 0.3s;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--hover-color);
+}
+
+.skill-item:hover i {
+    color: var(--hover-color);
+    opacity: 1;
+}
+
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.project-card {
+    position: relative;
+    height: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--surface-color);
+    border: 1px solid var(--surface-color);
+    transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.project-card:hover {
+    border-color: var(--hover-color);
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(199, 146, 234, 0.2);
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(17, 17, 17, 1), transparent);
+    color: #fff;
+    padding: 40px 20px 20px 20px;
+    transform: translateY(100%);
+    transition: transform 0.5s ease-in-out;
+}
+
+.project-card:hover .project-overlay {
+    transform: translateY(0);
+}
+
+.project-title {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin: 0 0 10px 0;
+}
+
+.project-description {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s, transform 0.5s;
+    transition-delay: 0.2s;
+}
+
+.project-card:hover .project-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--background-color);
+    border-top: 1px solid var(--surface-color);
+    color: var(--text-color);
+}
+
+
+@media (max-width: 767px) {
+    .name-title {
+        font-size: 3rem;
+    }
+    .subtitle {
+        font-size: 1.4rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .cursor-dot, .cursor-outline {
+        display: none;
+    }
+    body {
+        cursor: auto;
+    }
+}
+
+</style>
+</head>
+<body>
+
+  
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div id="particles-js"></div>
+
+    <header class="hero">
+        <div class="hero-content" data-aos="fade-in" data-aos-delay="200">
+            <div class="hero-text">
+                <h1 class="name-title">I'm <span class="highlight">Bhanu Prakash.</span></h1>
+                <p class="subtitle" id="typewriter"></p>
+                <div class="social-links">
+                    <a href="mailto:bhanutekur@gmail.com" aria-label="Email" data-aos="fade-up" data-aos-delay="400"><i class="fas fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/tekur-bhanu-prakash-3a78032b4" target="_blank" aria-label="LinkedIn" data-aos="fade-up" data-aos-delay="500"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Bhanu543-coder" target="_blank" aria-label="GitHub" data-aos="fade-up" data-aos-delay="600"><i class="fab fa-github"></i></a>
+                </div>
+                <a href="#projects" class="cta-button" data-aos="fade-up" data-aos-delay="700">View My Work</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="summary" data-aos="fade-up">
+            <h2 class="section-title"><i class="fas fa-user-tie icon"></i> About Me</h2>
+            <p>Results-oriented Software Engineer specializing in full-stack development with JavaScript technologies, including React.js, Node.js, and Express.js. Skilled in front-end development using HTML and CSS, and building back-end architecture with expertise in MongoDB and MySQL databases. Experience with developer tools such as Git, Docker, and CI/CD pipelines, with a strong focus on writing clean, maintainable code.</p>
+        </section>
+
+        <section id="skills" data-aos="fade-up">
+            <h2 class="section-title"><i class="fas fa-cogs icon"></i> Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="100"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="150"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="200"><i class="fab fa-js-square"></i><span>JavaScript</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="250"><i class="fab fa-react"></i><span>React.js</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="300"><i class="fab fa-angular"></i><span>AngularJS</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="350"><i class="fab fa-node-js"></i><span>Node.js</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="400"><i class="fas fa-server"></i><span>Express.js</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="450"><i class="fas fa-database"></i><span>MongoDB</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="500"><i class="fas fa-database"></i><span>SQL</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550"><i class="fab fa-git-alt"></i><span>Git</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="600"><i class="fab fa-github"></i><span>GitHub</span></div>
+                <div class="skill-item" data-aos="zoom-in" data-aos-delay="650"><i class="fas fa-network-wired"></i><span>Networking</span></div>
+            </div>
+        </section>
+
+        <section id="projects" data-aos="fade-up">
+            <h2 class="section-title"><i class="fas fa-lightbulb icon"></i> My Projects</h2>
+            <div class="projects-grid">
+               
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image" style="background-image: url('https://placehold.co/600x400/111827/4d7c0f?text=IoT+Smart+Home');"></div>
+                    <div class="project-overlay">
+                        <h4 class="project-title">IoT Smart Home Automation</h4>
+                        <p class="project-description">A smart home system using a Raspberry Pi to control appliances remotely via a web interface, with real-time sensor monitoring.</p>
+                    </div>
+                </div>
+           
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image" style="background-image: url('https://placehold.co/600x400/111827/be123c?text=Social+Media+App');"></div>
+                    <div class="project-overlay">
+                        <h4 class="project-title">Social Media Application</h4>
+                        <p class="project-description">A full-stack social media app with user profiles, posts, follows, likes, and comments, secured with JWT authentication.</p>
+                    </div>
+                </div>
+             
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image" style="background-image: url('https://placehold.co/600x400/111827/0e7490?text=Real-Time+Chat');"></div>
+                    <div class="project-overlay">
+                        <h4 class="project-title">Real-Time Chat Application</h4>
+                        <p class="project-description">An instant messaging application with private/group chats and online status indicators using WebSocket technology.</p>
+                    </div>
+                </div>
+              
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image" style="background-image: url('https://placehold.co/600x400/111827/581c87?text=Library+System');"></div>
+                    <div class="project-overlay">
+                        <h4 class="project-title">Library Management System</h4>
+                        <p class="project-description">A web-based library system that enables efficient book management, tracking, and lending operations for librarians and users.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Designed & Built by Tekur Bhanu Prakash &copy; 2024</p>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+    
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+
+    window.addEventListener('mousemove', function(e) {
+        const posX = e.clientX;
+        const posY = e.clientY;
+
+        cursorDot.style.left = `${posX}px`;
+        cursorDot.style.top = `${posY}px`;
+
+        cursorOutline.animate({
+            left: `${posX}px`,
+            top: `${posY}px`
+        }, { duration: 500, fill: "forwards" });
+    });
+
+    const interactiveElements = document.querySelectorAll('a, .skill-item, .project-card');
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseover', () => {
+            cursorOutline.classList.add('hover');
+        });
+        el.addEventListener('mouseleave', () => {
+            cursorOutline.classList.remove('hover');
+        });
+    });
+
+
+   
+    particlesJS('particles-js', {
+        "particles": {
+            "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+            "color": { "value": "#ffffff" },
+            "shape": { "type": "circle" },
+            "opacity": { "value": 0.4, "random": true },
+            "size": { "value": 3, "random": true },
+            "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.2, "width": 1 },
+            "move": { "enable": true, "speed": 4, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+        },
+        "interactivity": {
+            "detect_on": "canvas",
+            "events": { "onhover": { "enable": true, "mode": "bubble" }, "onclick": { "enable": true, "mode": "push" } },
+            "modes": { "bubble":{ "distance": 250, "size": 0, "duration": 2, "opacity": 0, "speed": 3 }, "push": { "particles_nb": 4 } }
+        },
+        "retina_detect": true
+    });
+
+    const typewriterElement = document.getElementById('typewriter');
+    const text = "I'm a Full-Stack Developer & Creative Coder.";
+    let index = 0;
+
+    function type() {
+        if (index < text.length) {
+            typewriterElement.textContent += text.charAt(index);
+            index++;
+            setTimeout(type, 100);
+        }
+    }
+    type();
+
+
+    AOS.init({
+        duration: 1000,
+        once: true,
+    });
+
+    const ctaButton = document.querySelector('.cta-button');
+    if (ctaButton) {
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    }
+});
+
+    </script>
+</body>
+</html>
